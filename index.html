@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#241b1d">
+<title>For Chaithra · A Letter & Our Charts</title>
+<style>
+:root{--bg:#171315;--paper:#fff8ef;--ink:#382b2c;--muted:#8b7371;--rose:#b76e75;--rose-dark:#7f454e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#f9eeea;background:radial-gradient(ellipse at 15% 15%,rgba(160,82,99,.2),transparent 35%),radial-gradient(ellipse at 85% 80%,rgba(189,132,111,.13),transparent 34%),var(--bg);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.08;z-index:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}.petal{position:absolute;top:-35px;color:#d99ba0;opacity:.28;animation:fall linear infinite;user-select:none}
+@keyframes fall{to{transform:translate3d(50px,110vh,0) rotate(360deg);opacity:0}}
+.wrap{position:relative;z-index:2;width:min(900px,92vw);margin:auto;padding:42px 0 65px}
+.topline{display:flex;justify-content:space-between;align-items:center;color:#c5aeb0;font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.theme-btn{border:1px solid rgba(220,163,167,.35);border-radius:99px;background:transparent;color:#d9c6c7;padding:8px 12px;cursor:pointer;font:11px Arial,sans-serif}
+.hero{text-align:center;padding:70px 12px 42px}.eyebrow{color:#d39ba1;font:11px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase}
+h1{margin:20px 0 13px;font-size:clamp(42px,8vw,76px);font-weight:400;letter-spacing:-.045em}h1 em{color:#d89ba2;font-weight:400}
+.subtitle{max-width:540px;margin:auto;color:#cbbabc;font-size:17px;line-height:1.7}
+.open-btn{margin-top:30px;padding:14px 25px;border:1px solid rgba(220,163,167,.65);border-radius:999px;color:#fff2ef;background:rgba(183,110,117,.17);font:12px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.open-btn:hover{background:rgba(183,110,117,.34);transform:translateY(-2px)}
+.letter-shell{max-height:0;overflow:hidden;opacity:0;transform:translateY(18px);transition:max-height 1.2s ease,opacity .7s ease,transform .7s ease}
+.letter-shell.show{max-height:12000px;opacity:1;transform:translateY(0)}
+.paper{position:relative;overflow:hidden;color:var(--ink);background:var(--paper);border:1px solid rgba(255,255,255,.65);border-radius:5px;padding:clamp(27px,6vw,66px);box-shadow:0 28px 90px rgba(0,0,0,.35)}
+.paper:before,.paper:after{content:"✦";position:absolute;color:#d9b8ae;opacity:.55;font-size:18px}.paper:before{top:22px;left:23px}.paper:after{bottom:22px;right:23px}
+.letter-date{color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+h2{margin:27px 0 26px;color:var(--rose-dark);font-size:clamp(27px,5vw,38px);font-weight:400}
+.letter p{margin:0 0 19px;font-size:clamp(16px,2.2vw,18px);line-height:1.9;white-space:normal}
+.letter strong{color:var(--rose-dark);font-weight:700}.quote{margin:25px 0;padding:17px 22px;border-left:2px solid var(--rose);color:var(--rose-dark);background:rgba(183,110,117,.07);font-size:20px;font-style:italic;line-height:1.6}
+.closing{text-align:center;padding:48px 10px 5px}.closing .heart{color:#d58c95;font-size:26px}.closing p{color:#cbbabc;font-size:14px;line-height:1.8}
+.footer{margin-top:50px;text-align:center;color:#806e72;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+body.light{background:radial-gradient(ellipse at 15% 15%,#f7e8e2,transparent 40%),#eadbd5;color:#382b2c}
+body.light .topline,body.light .subtitle,body.light .closing p{color:#775f61}body.light .theme-btn{color:#68484d;border-color:#b98d91}body.light .eyebrow{color:#965a64}body.light h1 em{color:#965a64}body.light .open-btn{color:#68484d}body.light .footer{color:#92777b}
+.chapter-nav{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:30px}.chapter-btn{margin:0;min-width:175px}.chapter-btn.active{background:rgba(183,110,117,.38);border-color:#e4aeb3;box-shadow:0 8px 30px rgba(183,110,117,.14)}.btn-icon{font-size:17px;margin-right:7px}.letter-shell,.chart-shell{display:none}.letter-shell.show,.chart-shell.show{display:block;max-height:none;opacity:1;transform:none;overflow:visible}.chart-shell{color:var(--ink);animation:rise .6s ease both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.chart-intro{text-align:center;padding:12px 10px 28px}.chart-intro h2{color:#f0c5c7;font-size:clamp(30px,6vw,46px);margin:15px 0}.chart-intro h2 em{color:#d89ba2;font-weight:400}.chart-intro p{max-width:620px;margin:auto;color:#cbbabc;line-height:1.8;font-size:15px}.chart-card{background:var(--paper);color:var(--ink);border:1px solid rgba(255,255,255,.65);border-radius:8px;padding:clamp(22px,4vw,36px);margin:0 0 18px;box-shadow:0 18px 55px rgba(0,0,0,.2)}.card-kicker{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-dark);margin-bottom:15px}.chart-card h3{font-size:25px;font-weight:400;color:var(--rose-dark);margin:0 0 18px}.table-wrap{overflow-x:auto}.planet-table{border-collapse:collapse;width:100%;min-width:650px;font:14px Arial,sans-serif}.planet-table th{text-align:left;color:var(--rose-dark);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:12px 10px;border-bottom:1px solid #e6d3cd}.planet-table td{padding:15px 10px;vertical-align:top;line-height:1.5;border-bottom:1px solid #eee2dc}.planet-table td:first-child{color:var(--rose-dark)}.planet-table small{display:block;color:#927d79;margin-top:3px}.note,.fineprint{color:#806d69;font-size:12px;line-height:1.7;margin:16px 0 0}.karmic-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.karmic-card ul{padding-left:19px;margin:0}.karmic-card li{padding:0 0 12px 3px;line-height:1.7;font-size:15px}.karmic-card li::marker{color:var(--rose)}.shared-card p{font-size:16px;line-height:1.8}.pullquote{border-left:2px solid var(--rose);padding:13px 18px;margin:22px 0;color:var(--rose-dark);background:rgba(183,110,117,.07);font-size:18px;line-height:1.65;font-style:italic}.chart-source{text-align:center;color:#a58e91;font:10px Arial,sans-serif;letter-spacing:.06em;line-height:1.7;padding:8px 10px 25px}body.light .chart-intro p{color:#775f61}body.light .chart-intro h2{color:#68484d}body.light .chart-intro h2 em{color:#965a64}
+@media(max-width:650px){.karmic-grid{grid-template-columns:1fr}.planet-table{font-size:13px}.chart-card{padding:22px 18px}}
+@media(max-width:560px){.wrap{padding-top:27px}.hero{padding-top:58px}.topline{font-size:9px;letter-spacing:.1em}.paper{padding:30px 23px}.letter p{line-height:1.8}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Our Charts presentation refresh */
+.chart-shell{max-width:100%;padding-bottom:10px}
+.chart-intro{padding:18px 10px 30px}
+.chart-intro .intro-tag{display:inline-block;padding:7px 12px;border:1px solid rgba(216,155,162,.35);border-radius:99px;color:#e7b8bd;font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.chart-intro p{font-size:15px}
+.chart-section-label{display:flex;align-items:center;gap:12px;margin:30px 2px 14px;color:#e4b1b6;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.chart-section-label:after{content:"";height:1px;flex:1;background:rgba(216,155,162,.25)}
+.chart-card{position:relative}
+.chart-card .lead{font-size:16px;line-height:1.85;color:#5c4545;margin:0 0 18px}
+.chart-card h3{line-height:1.25}
+.chart-card h4{font:700 12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--rose-dark);margin:22px 0 10px}
+.chart-card .theme-chip{display:inline-block;margin:3px 4px 3px 0;padding:7px 10px;border-radius:99px;background:#f5e8e3;color:#86565b;font:11px Arial,sans-serif}
+.chart-card .mini-note{font:12px Arial,sans-serif;line-height:1.7;color:#8b7371;margin-top:14px}
+.chart-card .table-intro{font:13px Arial,sans-serif;color:#806d69;line-height:1.65;margin:-6px 0 14px}
+.chart-card .planet-table{min-width:600px}
+.chart-card .planet-table td:nth-child(2),.chart-card .planet-table td:nth-child(3){font-weight:600}
+.chart-card .planet-table td:last-child{color:#624d4b}
+.chart-card .number{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f2dfdc;color:#8d555d;font:12px Arial,sans-serif;margin-right:9px}
+.chart-card .insight{background:#f8eee9;border:1px solid #ecd9d2;border-radius:8px;padding:16px 18px;margin-top:18px;color:#684f4d;font-size:14px;line-height:1.8}
+.chart-card .insight strong{color:#874e57}
+.chart-card .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart-card .info-tile{padding:16px;border:1px solid #ead9d2;border-radius:8px;background:#fffaf5}
+.chart-card .info-tile b{display:block;color:#874e57;font:700 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.chart-card .info-tile p{font-size:14px;line-height:1.7;margin:0;color:#624d4b}
+.chart-card .closing-thought{font-size:19px;line-height:1.7;text-align:center;color:#874e57;font-style:italic;padding:15px 8px 5px}
+.chart-card .table-wrap{border-radius:6px}
+.chart-source{padding-top:18px}
+body.light .chart-section-label{color:#965a64}
+@media(max-width:650px){.chart-card .two-col{grid-template-columns:1fr}.chart-intro{padding-top:5px}.chart-card .planet-table{min-width:570px}}
+
+</style>
+</head>
+<body>
+<div class="grain"></div><div class="petals" id="petals" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="topline"><span>A few words from the heart</span><button class="theme-btn" id="themeToggle" type="button">Change theme</button></div>
+  <header class="hero">
+    <div class="eyebrow">Two chapters · one story</div>
+    <h1>For <em>Chaithra</em></h1>
+    <p class="subtitle">A personal letter, and a little look at the planetary patterns in our birth charts.</p>
+    <nav class="chapter-nav" aria-label="Choose a page">
+      <button class="open-btn chapter-btn active" id="showLetter" type="button"><span class="btn-icon">♡</span> The Letter</button>
+      <button class="open-btn chapter-btn" id="showCharts" type="button"><span class="btn-icon">✧</span> Our Charts</button>
+    </nav>
+  </header>
+  <section class="letter-shell" id="letterShell" aria-hidden="true">
+    <article class="paper letter">
+      <div class="letter-date">A letter · without filters</div>
+      <h2>Hello Chaithra ❤️</h2>
+
+      <p>Unexpected ga netho call lo matlade chance vachindhi. First entha varaku matladalo anthey varaku matladi cut cheddham anukunna. Kani nee voice vinnaka, entha sepu matladina thakkuve anipinchindhi.</p>
+
+      <p>Nuvvu natho formal ga "miru" ani matladatam, honestly, nee breakup kanna ekkuva hurt chesindhi. Nenu netho eppatiki oka normal friend laga undalenu. Netho matladakunda, neeku dooranga undi, nee happiness kosam silent ga undagalanu. Kani nuvvu natho formal ga matladithe matram nenu theskolekapothunna. Endhukante netho nenu filter pettukoni matladatam naaku assalu nachadhu.</p>
+
+      <p>Naaku ippatiki nee paina, neeku first propose chesinappudu elaanti feelings unnayo, ippudu anthakante ekkuve unnayi.</p>
+
+      <p>Edho song untadhi kadha...</p>
+      <div class="quote"><strong>"How can we be friends when we shared the bed?"</strong></div>
+
+      <p>Nee voice vinnappude nenu normal ga undalekapoya. Alantidhi nuvvu edhuruga kanipisthe nenu ela untano kuda cheppalenu. Once manam share chesukunna closeness, memories anni gurthosthayi.</p>
+
+      <p>It doesn't matter if you get married someday or even have kids. Naa past lo nuvvu occupy chesina place and nee paina naaku unna feelings antha easy ga change avvavu.</p>
+
+      <p>Four years lo enni memories create chesukunnamo, almost oka movie ki thakkuva em undadhu. B.Tech lo parichayam ayina friends ne manam marchipolem, alantidhi four years naa life lo part ayina ninnu nenu ela marchipogalanu?</p>
+
+      <p>Neeku naa paina em opinion undho, endhuku breakup cheppavo devudiki theliyali, neeku theliyali. Kani naa side nunchi okati matram eppudu chepthune unta.</p>
+
+      <p><strong>Naa love anedhi nenu responsibility theeskoni express chestha, edho konichi, surprise gifts ichi, show chesi chupinche type kaadhu.</strong></p>
+
+      <p>And I don't care about anybody's attention or validation. Okka nee attention thappa, vere vaalla validation kosam nenu eppudu wait cheyyaledhu.</p>
+
+      <p>Naaku materialistic things antha important kaadhu. Naa love anedhi raw ga, passionate ga, intense ga untundhi. Adhi naa nature. Nenu love chese vidhanam adhe.</p>
+
+      <p><strong>Still love you, and I always love you.</strong></p>
+
+      <p>Nadhi just love kaadhu, obsession tho kudina love. Adhi entha intense ga untundho naaku thelusu.</p>
+
+      <p>Nuvvu used to say that I have a high sex drive. Yes, I agree. But aa feeling naaku nee tho thappa vere evaritho anipinchadhu. Endhukante adhi just physical attraction kaadhu, nee meedha unna connection tho vachina feeling.</p>
+
+      <p>Nenu idhi, adhi ani chala cheppali anukovatledhu. But you mean a lot to me. And my every intention towards you is fucking true and raw. Nenu neetho unnappudu ela unnaano, naa feelings ela express chesaano, adhi eppudu fake kaadhu. Nobody can match the way I genuinely felt about you.</p>
+
+      <p>Down the line, okasari venakki thirigi chusukunnappudu, nenu chesindhi ento, naa love ento neeku manchiga ardham avuthundhi ani anukuntunna. Endhukante nenu cheppanu kadha, I show love by taking responsibility, not by surprising someone with gifts.</p>
+
+      <p>Nenu gifts ivvadam thappu ani kaadhu. Kani just impress cheyyadaniki edho chesthunna feeling naaku nachadhu. Ala chesthe naa love ni fake ga express chesthunnattu anipisthundhi.</p>
+
+      <p><strong>I don't want to be fake with you.</strong></p>
+      <p><strong>I don't want to pretend that I'm just a normal friend.</strong></p>
+      <p><strong>And I don't want to talk to you with filters, as if we never shared anything.</strong></p>
+
+      <p><strong>I just wanted to be the same person with you, without having to think twice before saying something.</strong></p>
+
+      <p>Whatever happens, I genuinely wish you happiness. I don't know what the future holds, but I know what I felt for you was real.</p>
+
+      <p><strong>I still love you, Chaithra. That's the truth I never wanted to hide.</strong></p>
+    </article>
+  </section>
+  <section class="chart-shell" id="chartShell" aria-hidden="true">
+    <div class="chart-intro">
+      <div class="intro-tag">A personal study · Vedic astrology</div>
+      <h2>Our charts, <em>our connection</em></h2>
+      <p>I looked at both our charts side by side because I wanted to understand our similarities, our differences and the themes we can learn from. I am sharing what I found with you — not to judge you, predict our future or explain away anyone's choices, but to understand ourselves a little better.</p>
+    </div>
+
+    <div class="chart-section-label">01 · Our individual patterns</div>
+    <article class="chart-card">
+      <div class="card-kicker">A side-by-side view</div>
+      <h3>Two different charts, some interesting similarities</h3>
+      <div class="table-wrap"><table class="planet-table">
+        <thead><tr><th>Birth-chart detail</th><th>Chaithra</th><th>Me</th><th>Traditional theme</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ascendant</strong></td><td>Aquarius</td><td>Sagittarius</td><td>Our outward approach to life</td></tr>
+          <tr><td><strong>Moon sign</strong></td><td>Taurus</td><td>Capricorn</td><td>Emotional needs and security</td></tr>
+          <tr><td><strong>Nakshatra</strong></td><td>Krittika</td><td>Dhanishta</td><td>Different temperaments and motivations</td></tr>
+          <tr><td><strong>Mars</strong></td><td>Aquarius · 1st house</td><td>Gemini · 7th house</td><td>Individuality and partnership</td></tr>
+          <tr><td><strong>Venus</strong></td><td>Libra · 9th house</td><td>Taurus · 6th house</td><td>Love, values and affection</td></tr>
+          <tr><td><strong>Jupiter</strong></td><td>Leo · 7th house</td><td>Leo · 9th house</td><td>Growth, wisdom and values</td></tr>
+          <tr><td><strong>Saturn</strong></td><td>Gemini · 5th house</td><td>Gemini · 7th house</td><td>Patience and responsibility</td></tr>
+          <tr><td><strong>Rahu / Ketu</strong></td><td>Aries 3rd / Libra 9th</td><td>Aries 5th / Libra 11th</td><td>Exploration and reflection</td></tr>
+        </tbody>
+      </table></div>
+      <p class="mini-note">I am using the D1 placements shown in the charts we shared. The house-based meanings are traditional astrological interpretations.</p>
+    </article>
+
+    <div class="chart-section-label">02 · The four shared sign placements</div>
+    <article class="chart-card">
+      <div class="card-kicker">Where our charts overlap</div>
+      <h3>Four planets in the same zodiac signs</h3>
+      <p class="lead">This was one of the first things that caught my attention. We both have Jupiter in Leo, Saturn in Gemini, Rahu in Aries and Ketu in Libra. The planets fall in different houses in our charts, so the shared sign is a similarity — while the house shows a different life area for each of us.</p>
+      <div class="table-wrap"><table class="planet-table">
+        <thead><tr><th>Planet</th><th>Your placement</th><th>My placement</th><th>Shared sign theme</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Jupiter</strong></td><td>Leo · 7th</td><td>Leo · 9th</td><td>Generosity, confidence, growth and principles</td></tr>
+          <tr><td><strong>Saturn</strong></td><td>Gemini · 5th</td><td>Gemini · 7th</td><td>Patience, learning and responsible communication</td></tr>
+          <tr><td><strong>Rahu</strong></td><td>Aries · 3rd</td><td>Aries · 5th</td><td>Initiative, courage and exploration</td></tr>
+          <tr><td><strong>Ketu</strong></td><td>Libra · 9th</td><td>Libra · 11th</td><td>Reflection, ideals and expectations</td></tr>
+        </tbody>
+      </table></div>
+      <div class="insight"><strong>What I take from this:</strong> We can share certain underlying themes and still experience them differently. I see this as a reminder to respect our individual paths while learning from our similarities.</div>
+    </article>
+
+    <div class="chart-section-label">03 · Your Venus and Ketu</div>
+    <article class="chart-card">
+      <div class="card-kicker">A closer look at your chart</div>
+      <h3>Venus in Libra, with Ketu also in Libra</h3>
+      <p class="lead">I wanted to understand this part of your chart carefully because Venus is traditionally associated with love, affection, harmony and relationships.</p>
+      <div class="table-wrap"><table class="planet-table">
+        <thead><tr><th>Detail</th><th>Your chart</th><th>Traditional interpretation</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Venus</strong></td><td>Libra · 10°38′43″ · 9th house</td><td>Love, harmony, fairness, companionship and values</td></tr>
+          <tr><td><strong>Ketu</strong></td><td>Libra · 28°00′29″ · 9th house</td><td>Introspection, detachment and questioning assumptions</td></tr>
+          <tr><td><strong>Sign lord</strong></td><td>Venus</td><td>Venus is in its own sign, Libra</td></tr>
+          <tr><td><strong>Degree distance</strong></td><td>About 17°22′</td><td>Same sign and house, but not a close degree conjunction</td></tr>
+        </tbody>
+      </table></div>
+      <h4>How I understand the symbolism</h4>
+      <div class="two-col">
+        <div class="info-tile"><b>Venus in Libra</b><p>Traditionally associated with appreciating balance, affection, companionship, fairness and mutual respect.</p></div>
+        <div class="info-tile"><b>Ketu in Libra</b><p>Traditionally associated with looking inward, questioning ideals and learning not to hold too tightly to expectations.</p></div>
+      </div>
+      <div class="table-wrap" style="margin-top:18px"><table class="planet-table">
+        <thead><tr><th>Venus theme</th><th>Ketu theme</th><th>Reflection for us</th></tr></thead>
+        <tbody>
+          <tr><td>Love and affection</td><td>Inner reflection</td><td>Understand what love means to each of us</td></tr>
+          <tr><td>Harmony</td><td>Questioning expectations</td><td>Talk openly instead of assuming</td></tr>
+          <tr><td>Partnership</td><td>Individuality</td><td>Balance closeness with personal space</td></tr>
+          <tr><td>Romantic ideals</td><td>Detachment</td><td>Value the real person, not an imagined ideal</td></tr>
+        </tbody>
+      </table></div>
+      <div class="insight"><strong>What I want you to know:</strong> I don't read Venus–Ketu as an inability to love or a prediction of separation. The degrees are relatively far apart, too, so I would not describe this as a tight conjunction. I see it as a traditional prompt to reflect on love, expectations, balance and individuality — not a label for who you are.</div>
+    </article>
+
+    <div class="chart-section-label">04 · Mars, Moon and our ways of relating</div>
+    <article class="chart-card">
+      <div class="card-kicker">Our personal and emotional styles</div>
+      <h3>Mars: individuality and partnership</h3>
+      <div class="table-wrap"><table class="planet-table">
+        <thead><tr><th>Theme</th><th>You</th><th>Me</th><th>What we can practise</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Mars placement</strong></td><td>Aquarius · 1st house</td><td>Gemini · 7th house</td><td>Respect identity and partnership</td></tr>
+          <tr><td><strong>Traditional focus</strong></td><td>Initiative and self-expression</td><td>Action within one-to-one relationships</td><td>Be direct without being harsh</td></tr>
+          <tr><td><strong>Both signs</strong></td><td>Air element</td><td>Air element</td><td>Keep communication and ideas alive</td></tr>
+        </tbody>
+      </table></div>
+      <div class="insight"><strong>My reflection:</strong> Your Mars is in the first house, while mine is in the seventh. Symbolically, this brings identity and partnership into focus. I don't think either person should lose their individuality to make a relationship work.</div>
+      <h3 style="margin-top:28px">Moon: emotional security</h3>
+      <div class="table-wrap"><table class="planet-table">
+        <thead><tr><th>Theme</th><th>You</th><th>Me</th><th>What we can practise</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Moon sign</strong></td><td>Taurus · 4th house</td><td>Capricorn · 2nd house</td><td>Build steadiness and trust</td></tr>
+          <tr><td><strong>Element</strong></td><td>Earth</td><td>Earth</td><td>Value practical care and consistency</td></tr>
+          <tr><td><strong>Traditional focus</strong></td><td>Comfort and belonging</td><td>Security, values and responsibility</td><td>Ask what reassurance means to each other</td></tr>
+        </tbody>
+      </table></div>
+      <div class="insight"><strong>My reflection:</strong> Both Moon signs are in earth signs. In traditional astrology, that points towards practical forms of security, although we may express our feelings differently. I want to understand what makes you feel heard and safe, rather than assume you need the same things I do.</div>
+    </article>
+
+    <div class="chart-section-label">05 · Krittika and Dhanishta</div>
+    <article class="chart-card">
+      <div class="card-kicker">Our birth nakshatras</div>
+      <h3>Two different temperaments, neither better than the other</h3>
+      <div class="table-wrap"><table class="planet-table">
+        <thead><tr><th>Detail</th><th>You · Krittika</th><th>Me · Dhanishta</th><th>Shared lesson</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ruling planet</strong></td><td>Sun</td><td>Mars</td><td>Different motivating qualities</td></tr>
+          <tr><td><strong>Symbol</strong></td><td>Razor / flame</td><td>Drum</td><td>Clarity and rhythm</td></tr>
+          <tr><td><strong>Traditional themes</strong></td><td>Discernment, determination and refinement</td><td>Achievement, initiative and adaptability</td><td>Appreciate different strengths</td></tr>
+        </tbody>
+      </table></div>
+      <div class="insight"><strong>What I take from this:</strong> We don't need identical personalities to understand each other. We can respect the way each of us thinks, responds and grows.</div>
+    </article>
+
+    <div class="chart-section-label">06 · The Dasha periods we are experiencing</div>
+    <article class="chart-card">
+      <div class="card-kicker">Different chapters of life</div>
+      <h3>Mars Mahadasha, Rahu Mahadasha and Rahu–Moon</h3>
+      <p class="lead">You told me your Mars Mahadasha ended in 2025 and that you are now in Rahu Mahadasha, with a Rahu–Rahu–Saturn phase. I am in Rahu–Moon. I wanted to compare the traditional themes without assuming that a Dasha determines anyone's feelings or decisions.</p>
+      <div class="table-wrap"><table class="planet-table">
+        <thead><tr><th>Period</th><th>Chart context</th><th>Traditional themes</th><th>Reflection</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Your Mars Mahadasha</strong></td><td>Mars in Aquarius · 1st house</td><td>Initiative, courage, independence and action</td><td>How I expressed myself and took initiative</td></tr>
+          <tr><td><strong>Your Rahu Mahadasha</strong></td><td>Rahu in Aries · 3rd house</td><td>Exploration, ambition, communication and self-effort</td><td>How I approach new experiences and priorities</td></tr>
+          <tr><td><strong>Your Rahu–Rahu–Saturn</strong></td><td>Rahu in 3rd; Saturn in Gemini · 5th</td><td>Exploration alongside discipline, patience and responsibility</td><td>How I balance freedom with thoughtful choices</td></tr>
+          <tr><td><strong>My Rahu–Moon</strong></td><td>Rahu in Aries · 5th; Moon in Capricorn · 2nd</td><td>Self-expression, emotional awareness, values and security</td><td>How I understand my attachment and emotional needs</td></tr>
+        </tbody>
+      </table></div>
+      <h4>Different planetary archetypes</h4>
+      <div class="table-wrap"><table class="planet-table">
+        <thead><tr><th>Mars themes</th><th>Rahu themes</th><th>What I can learn</th></tr></thead>
+        <tbody>
+          <tr><td>Courage and initiative</td><td>Exploration and ambition</td><td>Act with courage while staying thoughtful</td></tr>
+          <tr><td>Direct action</td><td>Experimentation</td><td>Stay open to change</td></tr>
+          <tr><td>Independence</td><td>Questioning conventions</td><td>Keep my values while growing</td></tr>
+        </tbody>
+      </table></div>
+      <div class="insight"><strong>What I want to explain:</strong> A person may experience different priorities at different stages of life. Astrology offers a traditional language for reflecting on those phases; it cannot prove why someone changed, why a relationship ended, or what either person must feel. I don't want to blame Rahu, idealise Mars or ask you to become who you were before. I want both of us to be able to grow honestly.</div>
+      <p class="mini-note">The period sequence above follows the details you shared. Exact start/end dates and sub-period boundaries should be checked against the original Vimshottari Dasha report.</p>
+    </article>
+
+    <div class="chart-section-label">07 · What I believe helped us grow</div>
+    <article class="chart-card">
+      <div class="card-kicker">Four years · real choices and shared experiences</div>
+      <h3>Turning symbolic themes into everyday actions</h3>
+      <p class="lead">I don't want to say planets alone kept us together. Our time together also came from real memories, choices, effort and the way we treated each other. These are the qualities I think are worth carrying forward, whatever happens next.</p>
+      <div class="table-wrap"><table class="planet-table">
+        <thead><tr><th>Astrological theme</th><th>What it reminds me to practise</th><th>In everyday life</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Jupiter · growth</strong></td><td>Encourage each other's development</td><td>Celebrate goals and share what we learn</td></tr>
+          <tr><td><strong>Saturn · patience</strong></td><td>Be consistent and responsible</td><td>Listen, communicate and keep promises</td></tr>
+          <tr><td><strong>Venus · harmony</strong></td><td>Show affection with respect</td><td>Notice each other's needs and boundaries</td></tr>
+          <tr><td><strong>Mars · courage</strong></td><td>Be honest and constructive</td><td>Discuss difficult things without attacking</td></tr>
+          <tr><td><strong>Moon · security</strong></td><td>Take emotions seriously</td><td>Offer reassurance without control</td></tr>
+          <tr><td><strong>Rahu · exploration</strong></td><td>Allow room for individuality</td><td>Support new interests and ambitions</td></tr>
+          <tr><td><strong>Ketu · reflection</strong></td><td>Question unrealistic expectations</td><td>Accept that people and circumstances evolve</td></tr>
+        </tbody>
+      </table></div>
+    </article>
+
+    <div class="chart-section-label">08 · The thought I want to leave with you</div>
+    <article class="chart-card shared-card">
+      <div class="card-kicker">My perspective</div>
+      <h3>Different phases. Conscious choices.</h3>
+      <div class="table-wrap"><table class="planet-table">
+        <thead><tr><th>Instead of…</th><th>I want us to…</th></tr></thead>
+        <tbody>
+          <tr><td>Blaming planets for every change</td><td>Understand ourselves and take responsibility</td></tr>
+          <tr><td>Expecting someone to stay exactly the same</td><td>Respect personal growth and changing priorities</td></tr>
+          <tr><td>Assuming what the other person feels</td><td>Communicate honestly and listen</td></tr>
+          <tr><td>Expecting a perfect relationship</td><td>Value respect, trust and realistic effort</td></tr>
+          <tr><td>Losing our individuality</td><td>Grow as individuals, and together only by mutual choice</td></tr>
+        </tbody>
+      </table></div>
+      <p class="closing-thought">“Understand the phase you are in. Understand your own nature. Keep what is good, work on what needs to change, and never let a prediction replace your own choices.”</p>
+      <p class="fineprint">This is a symbolic Vedic astrology reading, not a scientific assessment or a prediction. No planetary placement obligates either of us to continue a relationship. Our feelings, choices, boundaries and actions belong to us.</p>
+    </article>
+    <div class="chart-source">A personal comparison of the D1 placements and Dasha details shared with me · Traditional interpretations are presented as reflection, not certainty.</div>
+  </section>
+  <section class="closing" id="closing" hidden><div class="heart">♡</div><p>No pressure. No expectations.<br>Just feelings, written honestly.</p></section>
+  <footer class="footer">Made with honesty · Not with expectations</footer>
+</main>
+<script>
+const letterShell=document.getElementById('letterShell'),chartShell=document.getElementById('chartShell'),closing=document.getElementById('closing');
+const letterButton=document.getElementById('showLetter'),chartsButton=document.getElementById('showCharts');
+function showPage(page){const isLetter=page==='letter';letterShell.classList.toggle('show',isLetter);chartShell.classList.toggle('show',!isLetter);letterShell.setAttribute('aria-hidden',String(!isLetter));chartShell.setAttribute('aria-hidden',String(isLetter));letterButton.classList.toggle('active',isLetter);chartsButton.classList.toggle('active',!isLetter);closing.hidden=!isLetter;}
+letterButton.addEventListener('click',()=>showPage('letter'));
+chartsButton.addEventListener('click',()=>showPage('charts'));
+document.getElementById('themeToggle').addEventListener('click',()=>document.body.classList.toggle('light'));
+const petals=document.getElementById('petals'),symbols=['✿','❀','♡'];for(let i=0;i<17;i++){const p=document.createElement('span');p.className='petal';p.textContent=symbols[i%symbols.length];p.style.left=Math.random()*100+'%';p.style.animationDuration=13+Math.random()*14+'s';p.style.animationDelay=-Math.random()*22+'s';p.style.fontSize=10+Math.random()*12+'px';petals.appendChild(p)}
+</script>
+</body>
+</html>
